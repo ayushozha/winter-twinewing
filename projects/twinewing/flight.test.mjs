@@ -170,6 +170,8 @@ test('a cleared game stays cleared and each rating is reachable',()=>{
  assert.equal(clasp(g),'inactive')
  assert.deepEqual(g,before)
  assert.equal(score(g),1675)
+ assert.equal(rating({...g,misses:1}),2)
+ assert.equal(rating({...g,misses:200}),2)
  g.fruit=2
  assert.equal(rating(g),2)
  g.fruit=0
