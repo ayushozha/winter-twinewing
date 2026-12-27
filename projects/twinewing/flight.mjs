@@ -56,7 +56,7 @@ export function nectar(g){
 }
 export const collected=g=>Number(Boolean(g.fruit&1))+Number(Boolean(g.fruit&2))+Number(Boolean(g.fruit&4))
 export const score=g=>Math.max(g.phase==='won'?1:0,g.earned+collected(g)*250+(g.phase==='won'?200:0)-g.misses*12)
-export const rating=g=>g.phase!=='won'?0:collected(g)===3?3:collected(g)>0?2:1
+export const rating=g=>g.phase!=='won'?0:collected(g)===3&&g.misses===0?3:collected(g)>0?2:1
 export function toggle(g){
  if(g.phase==='won')return
  g.phase=g.phase==='play'?'paused':'play'
