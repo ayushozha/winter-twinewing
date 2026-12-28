@@ -1,0 +1,17 @@
+{
+  "name": "winter-twinewing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two fruit bats, one thread. Swing through eight lantern orchards and carry the nectar home together.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/twinewing/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/twinewing/flight.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py twinewing"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
