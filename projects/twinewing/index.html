@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#121429">
+ <title>Twinewing · A lantern orchard game</title>
+ <link rel="stylesheet" href="twine.css">
+ <link rel="preload" href="./assets/orchard.png" as="image">
+ <script type="module" src="./orchard.mjs"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="bat" viewBox="0 0 64 40"><path d="M2 6C10 4 17 6 24 15L22 4L30 10L34 10L42 4L40 15Q48 4 62 6Q52 12 56 22Q46 18 46 29Q37 26 32 37Q27 26 18 29Q18 18 8 22Q12 12 2 6" fill="currentColor"/><circle cx="28" cy="17" r="1.65" fill="#171931"/><circle cx="36" cy="17" r="1.65" fill="#171931"/></symbol>
+ <symbol id="drop" viewBox="0 0 24 28"><path d="M12 1C10 6 3 13 3 17a9 9 0 0 0 18 0C21 13 14 6 12 1Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 15q-2 4 1 6" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M17 6H8C1 6 1 12 8 12H16C23 12 23 18 16 18H7"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5l-5 5"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.8"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9A8.5 8.5 0 1 1 5 17"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.4Q12 12 12 13.5M12 17h.1"/></symbol>
+</svg>
+<div class="shell">
+ <header>
+  <div class="word"><svg aria-hidden="true"><use href="#bat"/></svg>Twinewing</div>
+  <nav aria-label="Game controls">
+   <button id="levels" aria-label="Select grove"><svg><use href="#map"/></svg><span>Groves</span></button>
+   <button id="how" aria-label="How to play"><svg><use href="#info"/></svg></button>
+   <button id="audio" aria-label="Sound effects" aria-pressed="false"><svg><use href="#silent"/></svg></button>
+   <button id="pause" aria-label="Pause" disabled><svg><use href="#stop"/></svg></button>
+  </nav>
+ </header>
+ <main>
+  <section class="sky" aria-label="Lantern orchard">
+   <canvas width="1080" height="700" id="field" aria-label="Two bats swinging between blossoms. Use the controls to time each catch."></canvas>
+   <div class="progress" aria-hidden="true"><div></div></div>
+   <div id="splash" aria-hidden="true"><div>✧</div>Preparing the orchard…</div>
+  </section>
+  <aside>
+   <div class="title">
+    <div class="over" id="levelId"></div>
+    <h1 id="name">First flight</h1>
+   </div>
+   <div class="numbers">
+    <div><span>Nectar</span><strong id="drops"></strong></div>
+    <div><span>Score</span><strong id="points">0</strong></div>
+    <div><span>Streak</span><strong id="streak">0</strong></div>
+   </div>
+   <div class="action">
+    <div id="coach" role="status" aria-live="polite"></div>
+    <button id="go" class="gold" disabled>Take flight</button>
+    <div id="nudge" hidden>
+     <button id="back" aria-label="Step backward five degrees">← <span>Back</span></button>
+     <button id="forward" aria-label="Step forward five degrees"><span>Step</span> →</button>
+    </div>
+   </div>
+   <div class="mods">
+    <button id="mode" role="switch" aria-checked="false"><i></i>Step mode</button>
+    <button id="reset" aria-label="Restart grove"><svg><use href="#again"/></svg><span>Restart</span></button>
+   </div>
+  </aside>
+ </main>
+ <footer><span id="best">No record yet</span><span id="keys"><kbd>Space</kbd> Catch <kbd>P</kbd> Pause <kbd>R</kbd> Restart</span></footer>
+</div>
+<dialog id="panel" aria-labelledby="heading">
+ <div id="kicker" class="over"></div><h2 id="heading"></h2>
+ <div id="copy"></div>
+ <div id="choices"></div>
+ <div id="actions"><button id="stay" class="gold">Resume</button><button id="replay">Replay</button></div>
+</dialog>
+</body>
+</html>
